@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Responde test</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Responde test (IA)</h1>
+
+  <section class="card">
+    <label class="check big">
+      <input type="checkbox" id="auto">
+      <span>Modo automático en este sitio</span>
+    </label>
+    <div class="host" id="host"></div>
+    <p class="hint">Con el modo activo, cada página nueva del cuestionario se lee y se marca sola de forma discreta. Si la pestaña ya estaba abierta antes de instalar, recárgala.</p>
+  </section>
+
+  <div class="row">
+    <button class="primary" id="run">Responder ahora</button>
+    <button class="ghost" id="clear">Quitar marcas</button>
+  </div>
+  <div id="status" class="status"></div>
+
+  <details open>
+    <summary>Proveedores de IA</summary>
+
+    <label>Proveedor principal
+      <select id="provider">
+        <option value="anthropic">Claude (Anthropic)</option>
+        <option value="gemini">Gemini (Google AI Studio)</option>
+        <option value="openai">OpenAI / compatible</option>
+      </select>
+    </label>
+
+    <div class="prov">
+      <h4>Claude <span class="badge" id="badge_anthropic"></span></h4>
+      <input type="password" id="key_anthropic" placeholder="API key (sk-ant-...)" autocomplete="off">
+      <input type="text" id="model_anthropic" placeholder="claude-sonnet-5-5">
+    </div>
+
+    <div class="prov">
+      <h4>Gemini <span class="badge" id="badge_gemini"></span></h4>
+      <input type="password" id="key_gemini" placeholder="API key (AIza...)" autocomplete="off">
+      <input type="text" id="model_gemini" placeholder="gemini-flash-latest">
+    </div>
+
+    <div class="prov">
+      <h4>OpenAI / compatible (OpenRouter, Groq, Ollama…) <span class="badge" id="badge_openai"></span></h4>
+      <input type="password" id="key_openai" placeholder="API key" autocomplete="off">
+      <input type="text" id="model_openai" placeholder="gpt-4o-mini">
+      <input type="text" id="openaiBase" placeholder="https://api.openai.com/v1">
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="fallback">
+      <span>Si falla el principal, probar con los otros proveedores configurados</span>
+    </label>
+  </details>
+
+  <details>
+    <summary>Opciones</summary>
+    <label>Confianza mínima para el ✓ (%)
+      <input type="number" id="minConf" min="0" max="100" step="5">
+    </label>
+    <label class="check">
+      <input type="checkbox" id="stealth">
+      <span>Modo ultra discreto (marca neutra sin color ni icono de estado)</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="skipAnswered">
+      <span>Ignorar preguntas ya contestadas</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="web">
+      <span>Buscar en la web (Claude y Gemini; más lento)</span>
+    </label>
+    <p class="hint">Con penalización de −1, solo compensa responder si la probabilidad supera el 50 %. Por debajo del umbral aparece un “?” gris.</p>
+  </details>
+
+  <script src="popup.js"></script>
+</body>
+</html>

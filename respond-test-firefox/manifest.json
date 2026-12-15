@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "name": "Responde test (IA)",
+  "version": "2.0.0",
+  "description": "Modo automático: lee cada página de un cuestionario tipo test y marca con un ✓ discreto la opción más probable usando Claude, Gemini u otra API.",
+  "permissions": ["storage", "<all_urls>"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_title": "Responde test",
+    "default_popup": "popup.html",
+    "default_icon": "icon.svg"
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "responde-test@local",
+      "strict_min_version": "115.0"
+    }
+  }
+}
