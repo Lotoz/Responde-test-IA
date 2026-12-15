@@ -2,7 +2,7 @@
 
 > **Estado:** Herramienta en **fase de pruebas (beta)**. Puede contener errores, cambios frecuentes o comportamientos inesperados según la estructura de cada web.
 
-Extensión experimental para navegador (Firefox y navegadores basados en Chromium) que analiza preguntas tipo test y de respuesta corta en formularios web (como Moodle) y muestra sugerencias discretas mediante las APIs de **Claude**, **Gemini** o proveedores compatibles con **OpenAI** (OpenRouter, Groq, Ollama, etc.).
+Extensión experimental para navegador (Firefox y navegadores basados en Chromium) que analiza preguntas tipo test y de respuesta corta en formularios web y muestra sugerencias discretas mediante las APIs de **Claude**, **Gemini** o proveedores compatibles con **OpenAI** (OpenRouter, Groq, Ollama, etc.).
 
 ## Uso responsable y aviso ético
 
